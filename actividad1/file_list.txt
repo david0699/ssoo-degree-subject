@@ -1,0 +1,11 @@
+File: files.txt, Size: 39 bytes
+File: files copy 3.txt, Size: 29 bytes
+File: files copy 2.txt, Size: 4 bytes
+File: files copy 5.txt, Size: 10 bytes
+File: .DS_Store, Size: 6148 bytes
+File: lista_size.exe, Size: 33840 bytes
+File: files copy 4.txt, Size: 19 bytes
+File: files copy.txt, Size: 39 bytes
+File: lista_size.txt, Size: 446 bytes
+File: lista_size.c, Size: 1548 bytes
+File: tamanos.sh, Size: 643 bytes
