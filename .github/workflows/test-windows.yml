@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Compile with GCC
-        run: gcc -Wall -Wextra -std=c11 lista_size.c -o lista.exe
+        run: gcc -Wall -Wextra -std=c11 actividad1/lista_size.c -o lista.exe
 
       - name: Run Windows implementation
         run: .\lista.exe windows
