@@ -15,4 +15,13 @@ jobs:
         run: gcc -Wall -Wextra -std=c11 actividad1/lista_size.c -o lista.exe
 
       - name: Run Windows implementation
-        run: .\lista.exe windows
+        working-directory: actividad1
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force test_files | Out-Null
+          [System.IO.File]::WriteAllText("$PWD/test_files/test file.txt", "test")
+          & ../lista.exe output.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String -Path output.txt -SimpleMatch 'File: test file.txt, Size: 4 bytes')) {
+            throw 'Expected file and size not found in output.'
+          }
