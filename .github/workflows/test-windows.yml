@@ -25,3 +25,8 @@ jobs:
           if (-not (Select-String -Path file_list.txt -SimpleMatch 'File: test file.txt, Size: 4 bytes')) {
             throw 'Expected file and size not found in output.'
           }
+
+      - name: Print file list
+        working-directory: actividad1
+        shell: pwsh
+        run: Get-Content -LiteralPath file_list.txt
