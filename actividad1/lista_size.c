@@ -11,7 +11,7 @@ char *get_file_name_from_args(int argc, char *argv[]) {
 
 int read_directory_and_write_sizes(FILE *fptr) {
     WIN32_FIND_DATA entry;
-    HANDLE search = FindFirstFile("*", &entry);
+    HANDLE search = FindFirstFile("test_files\\*", &entry);
 
     if (search == INVALID_HANDLE_VALUE) {
         fprintf(stderr, "Error opening directory. Windows error: %lu\n",
@@ -34,8 +34,12 @@ int read_directory_and_write_sizes(FILE *fptr) {
         printf("File: %s, Size: %llu bytes\n",
                entry.cFileName, size);
 
-        fprintf(fptr, "File: %s, Size: %llu bytes\n",
-                entry.cFileName, size);
+        if (fprintf(fptr, "File: %s, Size: %llu bytes\n",
+                    entry.cFileName, size) < 0) {
+            perror("Error writing output file");
+            FindClose(search);
+            return 1;
+        }
     } while (FindNextFile(search, &entry));
 
     DWORD error = GetLastError();
