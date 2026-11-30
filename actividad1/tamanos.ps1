@@ -2,17 +2,16 @@ $ErrorActionPreference = 'Stop'
 
 try {
     $fileName = 'file_list.txt'
-    $executable = Join-Path (Get-Location).Path 'lista_size.exe'
+    $executable = '.\lista_size.exe'
 
-    Write-Host "== Running lista_size.exe to list file sizes in test_files/ and save to $fileName ==`n"
+    Write-Host "`n== Running lista_size.exe to list file sizes in test_files/ and save to $fileName ==`n"
     & $executable $fileName
     if ($LASTEXITCODE -ne 0) {
         throw "lista_size.exe failed with exit code $LASTEXITCODE."
     }
 
-    Write-Host '== Getting directory size, max file size and min file size =='
+    Write-Host '`n== Getting directory size, max file size and min file size ==`n'
 
-    # Sum file lengths recursively; this is the logical size, not disk usage.
     [decimal]$directorySize = 0
     Get-ChildItem -LiteralPath ./test_files -Force -File -Recurse | ForEach-Object {
         $directorySize += $_.Length
