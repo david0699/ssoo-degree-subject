@@ -5,15 +5,17 @@
 #include <string.h>
 #include <sys/stat.h>
 
-const char *get_file_name_from_args(int argc, char *argv[]) {
-    if (argc == 2) {
-        return argv[1];
+const char *get_arg_or_default(int argc, char *argv[],
+                               int position, const char *default_value) {
+    if (position >= 0 && position < argc) {
+        return argv[position];
     }
-    return "lista_size.txt";
+    return default_value;
 }
 
-int read_directory_and_write_sizes(FILE *fptr, const char *out_file_name) {
-    DIR *dir = opendir("./test_files");
+int read_directory_and_write_sizes(FILE *fptr, const char *out_file_name,
+                                   const char *dir_path) {
+    DIR *dir = opendir(dir_path);
     if (dir == NULL) {
         perror("Error opening directory");
         return 1;
@@ -60,14 +62,15 @@ int read_directory_and_write_sizes(FILE *fptr, const char *out_file_name) {
 }
 
 int main(int argc, char *argv[]) {
-    const char *out_file_name = get_file_name_from_args(argc, argv);
+    const char *out_file_name = get_arg_or_default(argc, argv, 1, "lista_size.txt");
+    const char *dir_path = get_arg_or_default(argc, argv, 2, "./");
     FILE *fptr = fopen(out_file_name, "w");
     if (fptr == NULL) {
         perror("Error opening output file");
         return 1;
     }
 
-    int result = read_directory_and_write_sizes(fptr, out_file_name);
+    int result = read_directory_and_write_sizes(fptr, out_file_name, dir_path);
     if (fclose(fptr) == EOF) {
         perror("Error closing output file");
         return 1;
