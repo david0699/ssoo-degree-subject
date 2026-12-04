@@ -1,7 +1,7 @@
 FILE_NAME="/tmp/lista_sz"
 DIRECTORY_TO_LIST="./test_files"
-printf "\n== Running lista_size.exe to list file sizes in %s and save to %s ==\n" "$DIRECTORY_TO_LIST" "$FILE_NAME"
-if ! ./lista_size.exe "$FILE_NAME" "$DIRECTORY_TO_LIST"; then
+printf "\n== Running lista_size_mac.exe to list file sizes in %s and save to %s ==\n" "$DIRECTORY_TO_LIST" "$FILE_NAME"
+if ! ./lista_size_mac.exe "$FILE_NAME" "$DIRECTORY_TO_LIST"; then
     printf 'Failed to list file sizes.\n' >&2
     exit 1
 fi
@@ -12,4 +12,3 @@ MIN_FILE=$(awk -F 'Size: | bytes' '$2 ~ /^[0-9]+$/ {print $2 "\t" $0}' "$FILE_NA
 printf "Directory size: %s\n" "$DIRECTORY_SIZE"
 printf "Largest %s\n" "$MAX_FILE"
 printf "Smallest %s\n" "$MIN_FILE"
-
