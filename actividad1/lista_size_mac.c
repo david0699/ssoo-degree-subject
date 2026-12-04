@@ -13,8 +13,7 @@ const char *get_arg_or_default(int argc, char *argv[],
     return default_value;
 }
 
-int read_directory_and_write_sizes(FILE *fptr, const char *out_file_name,
-                                   const char *dir_path) {
+int read_directory_and_write_sizes(FILE *fptr, const char *out_file_name, const char *dir_path) {
     DIR *dir = opendir(dir_path);
     if (dir == NULL) {
         perror("Error opening directory");
@@ -62,7 +61,7 @@ int read_directory_and_write_sizes(FILE *fptr, const char *out_file_name,
 }
 
 int main(int argc, char *argv[]) {
-    const char *out_file_name = get_arg_or_default(argc, argv, 1, "lista_size.txt");
+    const char *out_file_name = get_arg_or_default(argc, argv, 1, "/tmp/lista_sz");
     const char *dir_path = get_arg_or_default(argc, argv, 2, "./");
     FILE *fptr = fopen(out_file_name, "w");
     if (fptr == NULL) {
